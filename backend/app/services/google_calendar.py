@@ -23,7 +23,11 @@ NOT_CONNECTED_ERROR = "Google Calendar not connected. Please connect your Google
 
 def _build_service(access_token: str):
     """Create a Google Calendar service client using a raw access token."""
-    if not access_token or not isinstance(access_token, str) or len(access_token) > 4096:
+    if (
+        not isinstance(access_token, str)
+        or not access_token.strip()
+        or len(access_token) > 4096
+    ):
         return None
 
     try:
